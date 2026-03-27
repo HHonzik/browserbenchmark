@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Poopy Speed Site</title>
+    <style>
+        body {
+            background-color: #ff00e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: "Comic Sans MS", cursive;
+            color: #00ff6e;
+            overflow: hidden;
+            transition: background-color 0.1s;
+        }
+        body {
+    background: linear-gradient(45deg, #ff00e6, #00fbff);
+    background-size: 400% 400%;
+}
+        h1 {
+            text-shadow: 3px 3px #003cff;
+            font-size: 8rem;
+            text-align: center;
+            will-change: transform; /* Optimization for fast movement */
+            user-select: none;
+        }
+        * {
+            mix-blend-mode: difference;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.5)) contrast(1.5);
+            transform-origin: center;
+            backface-visibility: hidden;    
+        }
+        .fartButt {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 10px solid #482400;
+            background: radial-gradient(circle, #00ff1e, #ffffff);
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 15px #7e4fff;
+            transition: all 0.1s;
+            z-index: 10;
+        }
+
+        .fartButt:active {
+            box-shadow: 0 5px #430000;
+            transform: translateY(10px);
+        }
+
+        .cloud {
+            position: absolute;
+            font-size: 3rem;
+            pointer-events: none;
+            animation: drift 1.5s ease-out forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes drift {
+            0% { transform: scale(0.5) translate(-50%, -50%); opacity: 1; }
+            100% { transform: scale(4) translate(-50%, -300px); opacity: 0; }
+        }
+        h2 {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+        <h2>A weird benchmark website</h2>
+        <h2>YOU HAVE TO SET YOUR ZOOM TO 33% IF YOU DONT WANT YOUR PC TO BLUESCREEN, I AM NOT JOKING</h2>
+        <h2>ENABLE BODY SCALING (THIS CAUSES YOUR PC TO BLUESCREEN IN 3 SECONDS, THIS IS HERE JUST TO PROVE MY POINT THAT BROWSERS ARE CURSED):</h2>
+        <h2 id="bodyscaling" onclick="bodyscaling=!bodyscaling;if(bodyscaling){document.getElementById('bodyscaling').innerText='body scaling enabled'} else {document.getElementById('bodyscaling').innerText='body scaling disabled'}">body scaling disabled</h2>
+        <button class="fartButt" id="fartButt">YES</button>
+        
+        <h1 id="mainTitle">HELLO WOULD YOU POOP YOURSELF?</h1>
+        <p style="margin-top: 50px;">This is a benchmark.</p>
+    
+        <div id="stats" style="position:fixed; top:10px; left:10px; color:white; font-family:monospace; background:rgba(0,0,0,0.8); padding:10px; z-index:10000; border:1px solid #0f0; font-size:1vw;">
+            Initializing Benchmark...
+        </div>
+        <script src="src.js"></script>
+</body>
+</html>
